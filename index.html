@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Arte Aplicado — Dirección de Arte para tu Proyecto</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (editorial) & DM Sans (cuerpo y botones) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Configuración de colores y tipografías en Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF9F6',
+            sage: '#DCEAD9',
+            'sage-soft': '#EDF4EB',
+            forest: '#1E3A1C',
+            'forest-hover': '#162C14',
+            olive: '#4A5548',
+            'border-subtle': '#D6DFD3',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Ajustes tipográficos y transiciones suaves */
+    body {
+      background-color: #FAF9F6;
+      color: #1E3A1C;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Estilo personalizado para selects e inputs */
+    .boutique-input {
+      background-color: #FAF9F6;
+      border: 1px solid #D6DFD3;
+      color: #1E3A1C;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .boutique-input:focus {
+      outline: none;
+      border-color: #1E3A1C;
+      box-shadow: 0 0 0 3px rgba(30, 58, 28, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-forest selection:bg-sage selection:text-forest">
+
+  <!-- =========================================================
+       1. BARRA SUPERIOR DISCRETA DE BORRADOR (CERRABLE)
+       ========================================================= -->
+  <div id="draft-banner" class="bg-forest text-ivory/90 text-xs py-2.5 px-4">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <p class="tracking-wide text-center sm:text-left flex-1">
+        Borrador interactivo <span class="opacity-50 mx-1.5">·</span> Nombre, textos y servicios editables
+      </p>
+      <button
+        type="button"
+        id="close-draft-banner"
+        aria-label="Cerrar aviso de borrador"
+        class="p-1 rounded-full hover:bg-ivory/10 transition-colors cursor-pointer shrink-0"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. NAVBAR FIJA MINIMALISTA
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-border-subtle">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Logo tipográfico provisorio -->
+      <a href="#inicio" class="flex flex-col leading-none group">
+        <span class="font-serif text-xl sm:text-2xl font-medium tracking-wide text-forest">
+          ESTUDIO ARTE APLICADO
+        </span>
+      </a>
+
+      <!-- Enlaces escritorio -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-olive">
+        <a href="#para-quien" class="hover:text-forest transition-colors">Para quién</a>
+        <a href="#servicios" class="hover:text-forest transition-colors">Servicios</a>
+        <a href="#nosotras" class="hover:text-forest transition-colors">Nosotras</a>
+        <a href="#contacto" class="bg-forest text-ivory px-5 py-2 rounded-full hover:bg-forest-hover transition-colors">
+          Contacto
+        </a>
+      </nav>
+
+      <!-- Botón menú móvil -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        class="md:hidden p-2 -mr-2 text-forest rounded-lg hover:bg-sage/40 transition-colors cursor-pointer"
+      >
+        <svg id="icon-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-menu-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <nav id="mobile-menu" class="hidden md:hidden bg-ivory border-t border-border-subtle px-5 py-4 space-y-3 text-sm font-medium text-olive">
+      <a href="#para-quien" class="mobile-nav-link block py-1.5 hover:text-forest">Para quién</a>
+      <a href="#servicios" class="mobile-nav-link block py-1.5 hover:text-forest">Servicios</a>
+      <a href="#nosotras" class="mobile-nav-link block py-1.5 hover:text-forest">Nosotras</a>
+      <a href="#contacto" class="mobile-nav-link inline-block mt-1 bg-forest text-ivory px-5 py-2.5 rounded-full text-center w-full">
+        Lista de interés / Contacto
+      </a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- =========================================================
+         3. HERO (FONDO VERDE SALVIA #DCEAD9)
+         ========================================================= -->
+    <section class="bg-sage border-b border-border-subtle">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 py-20 sm:py-28 md:py-32 text-center">
+        <!-- Etiqueta superior -->
+        <p class="inline-block text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase text-forest/80 border border-forest/20 bg-ivory/50 px-4 py-1.5 rounded-full mb-7">
+          ONLINE · ARGENTINA &amp; ESPAÑA
+        </p>
+
+        <!-- Título principal editorial -->
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-[4.25rem] font-medium leading-[1.08] tracking-tight text-forest mb-6">
+          Dirección de arte aplicada a <span class="italic">tu proyecto</span>
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="text-base sm:text-lg text-olive leading-relaxed max-w-2xl mx-auto mb-10">
+          Traducimos las herramientas del cine, la publicidad y la ambientación a un lenguaje práctico para que eleves la estética de tu trabajo, sin necesidad de formación previa.
+        </p>
+
+        <!-- Botones pill -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+          <a
+            href="#servicios"
+            class="w-full sm:w-auto bg-forest text-ivory px-8 py-3.5 rounded-full text-sm font-medium hover:bg-forest-hover transition-colors shadow-sm"
+          >
+            Ver talleres y asesorías
+          </a>
+          <a
+            href="#contacto"
+            class="w-full sm:w-auto border border-forest text-forest px-8 py-3.5 rounded-full text-sm font-medium hover:bg-forest hover:text-ivory transition-colors"
+          >
+            Sumarme a la lista
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SECCIÓN: ¿PARA QUIÉN ES ESTE ESPACIO?
+         ========================================================= -->
+    <section id="para-quien" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="max-w-xl mb-12 sm:mb-14">
+        <p class="text-xs uppercase tracking-[0.18em] text-olive mb-3">01 · Enfoque práctico</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-forest leading-tight mb-4">
+          ¿Para quién es este espacio?
+        </h2>
+        <p class="text-sm sm:text-base text-olive leading-relaxed">
+          Pensado para profesionales y emprendedores que necesitan criterio visual real para mostrar mejor su trabajo, sin pasar por una carrera formal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Tarjeta 1 -->
+        <article class="bg-white/70 border border-border-subtle rounded-2xl p-7 sm:p-8 hover:border-forest/30 transition-colors">
+          <span class="font-serif italic text-2xl text-forest/60 block mb-3">01</span>
+          <h3 class="font-serif text-2xl sm:text-[1.65rem] font-medium text-forest mb-2.5">
+            Fotógrafos y creadores visuales
+          </h3>
+          <p class="text-sm text-olive leading-relaxed">
+            Armado de sets, narrativa visual, elección de utilería y composición para que tus producciones tengan identidad propia y se diferencien.
+          </p>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="bg-white/70 border border-border-subtle rounded-2xl p-7 sm:p-8 hover:border-forest/30 transition-colors">
+          <span class="font-serif italic text-2xl text-forest/60 block mb-3">02</span>
+          <h3 class="font-serif text-2xl sm:text-[1.65rem] font-medium text-forest mb-2.5">
+            Gastronomía y producto
+          </h3>
+          <p class="text-sm text-olive leading-relaxed">
+            Estilismo visual, texturas, vajilla y climas que venden. Cómo presentar platos, cartas y objetos con coherencia estética en redes y locales.
+          </p>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="bg-white/70 border border-border-subtle rounded-2xl p-7 sm:p-8 hover:border-forest/30 transition-colors">
+          <span class="font-serif italic text-2xl text-forest/60 block mb-3">03</span>
+          <h3 class="font-serif text-2xl sm:text-[1.65rem] font-medium text-forest mb-2.5">
+            Eventos y Wedding Planners
+          </h3>
+          <p class="text-sm text-olive leading-relaxed">
+            Criterio estético, coherencia cromática y optimización de presupuesto para bajar propuestas claras a clientes y transformar espacios.
+          </p>
+        </article>
+
+        <!-- Tarjeta 4 -->
+        <article class="bg-white/70 border border-border-subtle rounded-2xl p-7 sm:p-8 hover:border-forest/30 transition-colors">
+          <span class="font-serif italic text-2xl text-forest/60 block mb-3">04</span>
+          <h3 class="font-serif text-2xl sm:text-[1.65rem] font-medium text-forest mb-2.5">
+            Bandas, artistas y marcas
+          </h3>
+          <p class="text-sm text-olive leading-relaxed">
+            Construcción de universo visual para lanzamientos, portadas, videoclips independientes y campañas de redes con recursos reales.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SECCIÓN: PROPUESTAS Y SERVICIOS
+         ========================================================= -->
+    <section id="servicios" class="bg-sage-soft/70 border-y border-border-subtle py-20 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-14">
+          <div class="max-w-xl">
+            <p class="text-xs uppercase tracking-[0.18em] text-olive mb-3">02 · Propuestas y servicios</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-forest leading-tight">
+              Formatos para empezar
+            </h2>
+          </div>
+          <p class="text-sm text-olive max-w-xs">
+            Seleccioná la propuesta que más te interese para recibir fechas, valores y cupos disponibles.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Servicio 1 -->
+          <div class="bg-ivory border border-border-subtle rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] uppercase tracking-wider font-medium bg-sage text-forest px-3 py-1 rounded-full mb-5">
+                2 encuentros en vivo · Zoom
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-forest leading-snug mb-3">
+                Workshop Online Inicial
+              </h3>
+              <p class="text-sm text-olive leading-relaxed mb-6">
+                Bases de dirección de arte, armado de moodboard, paleta de color, texturas y bajada práctica aplicada directamente a tu rubro.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-service="Workshop Online Inicial"
+              class="service-btn w-full bg-forest text-ivory py-3 px-6 rounded-full text-sm font-medium hover:bg-forest-hover transition-colors cursor-pointer"
+            >
+              Me interesa
+            </button>
+          </div>
+
+          <!-- Servicio 2 -->
+          <div class="bg-ivory border border-border-subtle rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] uppercase tracking-wider font-medium bg-sage text-forest px-3 py-1 rounded-full mb-5">
+                Online · 60 min + devolución
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-forest leading-snug mb-3">
+                Consultoría Express 1 a 1
+              </h3>
+              <p class="text-sm text-olive leading-relaxed mb-6">
+                Revisamos tu proyecto, local, sesión o lanzamiento y te llevás un plan concreto de mejoras estéticas, referencias y ajustes accionables.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-service="Consultoría Express 1 a 1"
+              class="service-btn w-full border border-forest text-forest py-3 px-6 rounded-full text-sm font-medium hover:bg-forest hover:text-ivory transition-colors cursor-pointer"
+            >
+              Me interesa
+            </button>
+          </div>
+
+          <!-- Servicio 3 -->
+          <div class="bg-ivory border border-border-subtle rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-[11px] uppercase tracking-wider font-medium border border-border-subtle text-olive px-3 py-1 rounded-full mb-5">
+                Próximamente
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-forest leading-snug mb-3">
+                Guías y Plantillas Visuales
+              </h3>
+              <p class="text-sm text-olive leading-relaxed mb-6">
+                Recursos descargables con checklists, guías de color y plantillas editables para construir criterio visual y aplicar a tu ritmo.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-service="Guías y Plantillas Visuales"
+              class="service-btn w-full border border-forest text-forest py-3 px-6 rounded-full text-sm font-medium hover:bg-forest hover:text-ivory transition-colors cursor-pointer"
+            >
+              Me interesa
+            </button>
+          </div>
+        </div>
+
+        <!-- Banda sutil inferior -->
+        <div class="mt-8 bg-ivory/80 border border-border-subtle rounded-full py-3 px-6 text-center">
+          <p class="text-xs sm:text-sm text-olive">
+            <span class="text-forest font-medium">Experiencias presenciales puntuales</span> · Próximamente en Buenos Aires
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SECCIÓN: QUIÉNES SOMOS
+         ========================================================= -->
+    <section id="nosotras" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="max-w-xl mb-12 sm:mb-14">
+        <p class="text-xs uppercase tracking-[0.18em] text-olive mb-3">03 · Quiénes somos</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-forest leading-tight">
+          Detrás del proyecto
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Tarjeta 1: Camila Galliani -->
+        <article class="bg-white/70 border border-border-subtle rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <!-- Iniciales editoriales -->
+            <div class="w-14 h-14 rounded-full bg-sage flex items-center justify-center font-serif text-2xl text-forest mb-6">
+              CG
+            </div>
+            <h3 class="font-serif text-3xl font-medium text-forest mb-1">
+              Camila Galliani
+            </h3>
+            <p class="text-xs uppercase tracking-[0.14em] text-olive mb-5">
+              Directora de Arte · Ambientadora · Vestuarista
+            </p>
+            <p class="text-sm text-olive leading-relaxed mb-7">
+              Licenciada en Dirección de Arte radicada en Buenos Aires. Trabaja en publicidad y fotoproducto (campañas como <em class="text-forest">“Sí a todo”</em> de Pepsi Argentina y Ta-Da), audiovisual y videoclips (<em class="text-forest">“No Duermas Sola”</em>, <em class="text-forest">“Flex/Blade”</em>, <em class="text-forest">“Como la Mirás”</em>, <em class="text-forest">“Esto es Real”</em>) y retratos editoriales.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-border-subtle">
+            <a
+              href="https://camilagalliani.myportfolio.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-forest border border-forest/30 px-4 py-2 rounded-full hover:bg-forest hover:text-ivory transition-colors"
+            >
+              Ver Portfolio
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+            <a
+              href="https://www.behance.net/camilagalliani"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-forest border border-forest/30 px-4 py-2 rounded-full hover:bg-forest hover:text-ivory transition-colors"
+            >
+              Behance
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Socia Fundadora (A completar) -->
+        <article class="bg-sage-soft/40 border border-dashed border-border-subtle rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-full bg-ivory border border-border-subtle flex items-center justify-center font-serif text-xl text-olive mb-6">
+              +
+            </div>
+            <h3 class="font-serif text-3xl font-medium text-forest mb-1">
+              Socia Fundadora <span class="text-lg italic text-olive font-normal">(A completar)</span>
+            </h3>
+            <p class="text-xs uppercase tracking-[0.14em] text-olive mb-5">
+              Directora de Arte · Espacio listo para su bio
+            </p>
+            <p class="text-sm text-olive leading-relaxed mb-7">
+              Este bloque está reservado para sumar el nombre, recorrido profesional, proyectos destacados y enlaces de portfolio o redes de la segunda fundadora del estudio.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-border-subtle">
+            <span class="text-xs text-olive/80 italic">
+              Lista para completar en la próxima versión
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. SECCIÓN: LISTA DE INTERÉS / CONTACTO
+         ========================================================= -->
+    <section id="contacto" class="max-w-3xl mx-auto px-5 sm:px-8 pb-24">
+      <div class="bg-white/80 border border-border-subtle rounded-3xl p-7 sm:p-12 shadow-sm">
+
+        <!-- Contenedor del formulario -->
+        <div id="contact-form-container">
+          <div class="text-center mb-9">
+            <p class="text-xs uppercase tracking-[0.18em] text-olive mb-2.5">04 · Lista de interés</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-forest mb-3">
+              Sumate y enterate primero
+            </h2>
+            <p class="text-sm text-olive max-w-md mx-auto">
+              Dejanos tus datos para recibir novedades de las primeras fechas online y contarnos qué te gustaría trabajar.
+            </p>
+          </div>
+
+          <form id="interest-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="nombre" class="block text-xs font-medium text-forest mb-1.5">Nombre *</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  required
+                  placeholder="Tu nombre"
+                  class="boutique-input w-full rounded-xl px-4 py-3 text-sm"
+                />
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-medium text-forest mb-1.5">Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="tu@email.com"
+                  class="boutique-input w-full rounded-xl px-4 py-3 text-sm"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div>
+                <label for="rubro" class="block text-xs font-medium text-forest mb-1.5">Rubro *</label>
+                <select id="rubro" name="rubro" required class="boutique-input w-full rounded-xl px-3.5 py-3 text-sm">
+                  <option value="">Elegí una opción</option>
+                  <option value="Fotografía">Fotografía</option>
+                  <option value="Gastronomía">Gastronomía</option>
+                  <option value="Eventos / Wedding Planner">Eventos / Wedding Planner</option>
+                  <option value="Música / Banda">Música / Banda</option>
+                  <option value="Marca / Emprendimiento">Marca / Emprendimiento</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="servicio" class="block text-xs font-medium text-forest mb-1.5">Servicio de interés *</label>
+                <select id="servicio" name="servicio" required class="boutique-input w-full rounded-xl px-3.5 py-3 text-sm">
+                  <option value="Workshop Online Inicial">Workshop Online Inicial</option>
+                  <option value="Consultoría Express 1 a 1">Consultoría Express 1 a 1</option>
+                  <option value="Guías y Plantillas Visuales">Guías y Plantillas Visuales</option>
+                  <option value="Recibir todas las novedades">Recibir todas las novedades</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="pais" class="block text-xs font-medium text-forest mb-1.5">País *</label>
+                <select id="pais" name="pais" required class="boutique-input w-full rounded-xl px-3.5 py-3 text-sm">
+                  <option value="Argentina">Argentina</option>
+                  <option value="España">España</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="mensaje" class="block text-xs font-medium text-forest mb-1.5">
+                Mensaje <span class="text-olive font-normal">(opcional)</span>
+              </label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="3"
+                placeholder="Contanos brevemente sobre tu proyecto o qué te gustaría mejorar..."
+                class="boutique-input w-full rounded-xl px-4 py-3 text-sm"
+              ></textarea>
+            </div>
+
+            <div class="pt-2 text-center">
+              <button
+                type="submit"
+                class="w-full sm:w-auto bg-forest text-ivory px-10 py-3.5 rounded-full text-sm font-medium hover:bg-forest-hover transition-colors cursor-pointer"
+              >
+                Enviar y sumarme a la lista
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Mensaje de confirmación elegante (modo demo) -->
+        <div id="contact-success" class="hidden py-10 text-center space-y-4">
+          <div class="w-12 h-12 rounded-full bg-sage text-forest mx-auto flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-3xl sm:text-4xl font-medium text-forest">
+            ¡Gracias por sumarte!
+          </h3>
+          <p id="success-message" class="text-sm text-olive max-w-md mx-auto leading-relaxed"></p>
+          <p class="text-xs text-olive/80 bg-sage-soft/70 inline-block px-4 py-2 rounded-full">
+            Modo demo · En la versión final este formulario se conecta directo a tu mail o planilla.
+          </p>
+          <div class="pt-3">
+            <button
+              type="button"
+              id="reset-form"
+              class="border border-forest/40 text-forest px-6 py-2 rounded-full text-xs font-medium hover:bg-forest hover:text-ivory transition-colors cursor-pointer"
+            >
+              Enviar otra consulta
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER MINIMALISTA
+       ========================================================= -->
+  <footer class="border-t border-border-subtle bg-ivory py-10 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-olive">
+      <div class="text-center sm:text-left">
+        <span class="font-serif text-base text-forest font-medium">ESTUDIO ARTE APLICADO</span>
+        <span class="mx-2 opacity-40">·</span>
+        <span>© 2026 Todos los derechos reservados</span>
+      </div>
+      <div>
+        <a
+          href="mailto:gallianicamila97@gmail.com"
+          class="hover:text-forest underline underline-offset-4 transition-colors"
+        >
+          gallianicamila97@gmail.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERACCIONES SUAVES (SIN ALERT)
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Cerrar cintillo superior de borrador
+      const draftBanner = document.getElementById('draft-banner');
+      const closeDraftBtn = document.getElementById('close-draft-banner');
+      if (draftBanner && closeDraftBtn) {
+        closeDraftBtn.addEventListener('click', () => {
+          draftBanner.classList.add('hidden');
+        });
+      }
+
+      // 2. Menú móvil
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      const toggleMobileMenu = (forceClose = false) => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        if (forceClose || isOpen) {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      };
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+        mobileNavLinks.forEach((link) => {
+          link.addEventListener('click', () => toggleMobileMenu(true));
+        });
+      }
+
+      // 3. Botones "Me interesa" -> scroll suave al formulario + preselección
+      const serviceBtns = document.querySelectorAll('.service-btn');
+      const serviceSelect = document.getElementById('servicio');
+      const contactSection = document.getElementById('contacto');
+
+      serviceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-service');
+          if (serviceSelect && selected) {
+            serviceSelect.value = selected;
+          }
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // 4. Envío del formulario en modo demo
+      const form = document.getElementById('interest-form');
+      const formContainer = document.getElementById('contact-form-container');
+      const successBox = document.getElementById('contact-success');
+      const successMsg = document.getElementById('success-message');
+      const resetBtn = document.getElementById('reset-form');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('nombre').value.trim();
+          const servicio = document.getElementById('servicio').value;
+          const pais = document.getElementById('pais').value;
+
+          successMsg.textContent = `Recibimos tu interés, ${nombre} (${pais}), para "${servicio}". Te vamos a avisar apenas abramos las primeras fechas.`;
+          formContainer.classList.add('hidden');
+          successBox.classList.remove('hidden');
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          successBox.classList.add('hidden');
+          formContainer.classList.remove('hidden');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
